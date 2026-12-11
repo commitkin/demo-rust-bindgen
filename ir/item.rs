@@ -516,6 +516,13 @@ impl Item {
             .map(|comment| ctx.options().process_comment(comment))
     }
 
+    /// Set this item's raw comment if it does not already have one.
+    pub(crate) fn set_comment_if_none(&mut self, comment: String) {
+        if self.comment.is_none() {
+            self.comment = Some(comment);
+        }
+    }
+
     /// What kind of item is this?
     pub(crate) fn kind(&self) -> &ItemKind {
         &self.kind
@@ -858,7 +865,7 @@ impl Item {
         }
 
         // Ancestors' ID iter
-        let mut ids_iter = target
+        let ids_iter = target
             .parent_id()
             .ancestors(ctx)
             .filter(|id| *id != ctx.root_module())
@@ -884,7 +891,7 @@ impl Item {
 
             // If target is anonymous we need find its first named ancestor.
             if target.is_anon() {
-                for id in ids_iter.by_ref() {
+                for id in ids_iter {
                     ids.push(id);
 
                     if !ctx.resolve_item(id).is_anon() {
