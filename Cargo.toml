@@ -1,7 +1,7 @@
 [package]
 authors = [
     "Jyun-Yan You <jyyou.tw@gmail.com>",
-    "Emilio Cobos Álvarez <emilio@crisal.io>",
+    "Emilio Cobos \u00c1lvarez <emilio@crisal.io>",
     "Nick Fitzgerald <fitzgen@gmail.com>",
     "The Servo project developers",
 ]
